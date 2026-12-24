@@ -1,4 +1,4 @@
-import { Outlet, Link, useMatches } from "react-router-dom";
+import { Outlet, Link, ScrollRestoration, useMatches } from "react-router-dom";
 import { Container, Navbar, Nav } from "react-bootstrap";
 import AOSProvider from "../../styles/AOSProvider";
 
@@ -9,6 +9,7 @@ export default function AppLayout() {
 
   return (
     <AOSProvider>
+      <ScrollRestoration />
       <div
         className={`layout d-flex flex-column min-vh-100 ${
           fullBleed ? "layout--fullbleed" : ""
@@ -42,11 +43,7 @@ export default function AppLayout() {
           </Container>
         </main>
         <footer
-          className={`bg-dark py-4 font-sans fw-regular ${
-            fullBleed
-              ? "position-absolute bottom-0 start-0 end-0"
-              : "mt-auto"
-          }`}
+          className="bg-dark py-4 font-sans fw-regular mt-auto"
         >
           <Container>
             <p className="text-center mb-0 text-white text-12 text-sm-16">

@@ -6,9 +6,10 @@ import FaqPage from "../features/page/FaqPage";
 import AboutPage from "../features/page/AboutPage";
 import ScenarioPage from "../features/scenarios/ScenarioPage";
 import SummaryPage from "../features/results/SummaryPage";
-import NotFound from "../features/NotFound"; 
+import NotFound from "../features/NotFound";
+import { scenarios } from "../data/scenarios";
 
-export const router = createHashRouter([
+export const routes = [
   {
     path: "/",
     element: <AppLayout />,
@@ -18,12 +19,15 @@ export const router = createHashRouter([
       { path: "home", element: <HomePage />, handle: { fullBleed: true } },      
       { path: "faq", element: <FaqPage /> },        // FAQ 頁面
       { path: "about", element: <AboutPage /> },    // About 頁面
-      { path: "scenario/1", element: <ScenarioPage id={1} /> },
-      { path: "scenario/2", element: <ScenarioPage id={2} /> },
-      { path: "scenario/3", element: <ScenarioPage id={3} /> },
-      { path: "scenario/4", element: <ScenarioPage id={4} /> },
+      // key 讓每一題都是新的元件，不會殘留上一題的選擇
+      ...scenarios.map(({ id }) => ({
+        path: `scenario/${id}`,
+        element: <ScenarioPage key={id} id={id} />,
+      })),
       { path: "summary", element: <SummaryPage /> },
       { path: "*", element: <NotFound />, handle: { fullBleed: true } },          
     ],
   },
-]);
+];
+
+export const router = createHashRouter(routes);

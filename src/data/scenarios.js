@@ -25,7 +25,7 @@ export const scenarios = [
     options: [
       { key: "A", label: "Contribute 4% to get the full match." },
       { key: "B", label: "Contribute 10% to save aggressively." },
-      { key: "C", label: " Contribute nothing for now to maximize your take-home pay." },
+      { key: "C", label: "Contribute nothing for now to maximize your take-home pay." },
     ],
     feedback: {
       A: "This is the #1 rule of workplace savings: always contribute enough to get the full employer match. Think of it as part of your salary. By contributing 4%, your company gives you an extra 4% for free. It's a 100% return on your money instantly.",

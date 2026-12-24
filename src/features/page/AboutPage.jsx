@@ -1,6 +1,3 @@
-import { Button } from "react-bootstrap";
-import { Link } from "react-router-dom";
-
 export default function AboutPage() {
   return (
     <div className="p-3">
