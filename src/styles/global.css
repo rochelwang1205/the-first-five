@@ -3,7 +3,7 @@
 }
 body {
   margin: 0;
-  font-family: "Oswald", sans-serif;
+  font-family: "Oswald", "Noto Sans TC", sans-serif;
 }
 
 
@@ -13,7 +13,7 @@ body {
 
 /* font */
 .font-sans{
-  font-family: 'Noto Sans', sans-serif;
+  font-family: 'Noto Sans', 'Noto Sans TC', sans-serif;
 }
 /* font weights */
 .fw-thin {
@@ -146,4 +146,20 @@ body {
 
 .h-screen-section {
   min-height: clamp(300px, 100dvh, 600px);
+}
+
+/* 標題換行時平均分配，不會只剩一個字在最後一行 */
+h1, h2, h3 { text-wrap: balance; }
+
+/* 最窄的手機：縮小 logo，導覽列才能維持一行 */
+@media (max-width: 359px) {
+  .navbar-brand img { height: 22px; }
+}
+
+/* AOS 停用時不會處理換頁後的元素，要在這裡直接顯示，否則會一直是透明的 */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
