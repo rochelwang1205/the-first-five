@@ -12,6 +12,7 @@ export default function AOSProvider({ children }) {
       easing: "ease-in-sine",
       offset: 200,
       once: true,
+      disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     })
   }, [])
 

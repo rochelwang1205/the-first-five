@@ -5,7 +5,6 @@ export default function NotFound() {
   const notfoundBg = `${import.meta.env.BASE_URL}background/desktop/home-1440.png`;
   return (
     <Container className="d-flex flex-column justify-content-center align-items-center text-center" style={{
-        minHeight: "100dvh",
         width: "100%",
         backgroundImage: `url(${notfoundBg})`,
         backgroundSize: "cover",

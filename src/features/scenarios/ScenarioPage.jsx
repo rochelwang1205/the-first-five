@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useState } from "react";
 import { Row, Col, Card, Button, Alert } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { scenarios } from "../../data/scenarios";
@@ -7,15 +7,13 @@ import { illustrationMap } from "@/assets/illustrations";
 
 export default function ScenarioPage({ id }) {
   const navigate = useNavigate();
-  const { setChoice } = useGameStore();
+  const { choices, setChoice } = useGameStore();
 
-  const s = useMemo(() => scenarios.find(x => x.id === id), [id]);
-  const [selected, setSelected] = useState(null);
+  const s = scenarios.find(x => x.id === id);
+  const [selected, setSelected] = useState(choices[id] ?? null);
 
   const total = scenarios.length;
   const current = id;
-
-  useEffect(() => setSelected(null), [id]);
 
   if (!s) return <p>Can not find this scenario.</p>;
 
@@ -37,7 +35,7 @@ export default function ScenarioPage({ id }) {
             {current}/{total}
           </small>
 
-          <div className="d-lg-flex align-items-start d-flex-column gap-3 mb-2">
+          <div className="d-lg-flex align-items-start gap-3 mb-2">
             {imgSrc ? (
               <img src={imgSrc} alt={s.title} style={{ maxWidth: "120px", height: "auto" }} className="d-block d-lg-inline m-auto" />
             ) : (
@@ -57,17 +55,22 @@ export default function ScenarioPage({ id }) {
       <Col md={6}>
         <div className="p-4 bg-light rounded h-100 d-flex flex-column">
           <h2 className="mt-2 mb-4 text-center">Decision</h2>
-          <div className="d-grid gap-3 mb-3 font-sans">
+          <div className="d-grid gap-3 mb-3 font-sans" role="radiogroup" aria-label={s.prompt}>
             {s.options.map(opt => (
               <Card
                 key={opt.key}
+                as="label"
                 border={selected === opt.key ? "primary" : "light"}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelected(opt.key)}
-                onKeyDown={e => (e.key === "Enter" || e.key === " ") && setSelected(opt.key)}
-                style={{ cursor: "pointer" }}
+                className="scenario-option"
               >
+                <input
+                  type="radio"
+                  className="visually-hidden"
+                  name={`scenario-${id}`}
+                  value={opt.key}
+                  checked={selected === opt.key}
+                  onChange={() => setSelected(opt.key)}
+                />
                 <Card.Body className="d-flex justify-content-between align-items-center">
                   <span>
                     <strong>{opt.key}</strong>）{opt.label}
@@ -78,7 +81,7 @@ export default function ScenarioPage({ id }) {
             ))}
           </div>
           {!!selected && (
-            <Alert variant="primary" className="mt-3 mb-0 font-sans">
+            <Alert variant="primary" className="mt-3 mb-0 font-sans" role="status">
               <strong>💡</strong> {s.feedback[selected]}
             </Alert>
           )}

@@ -13,6 +13,10 @@ export default defineConfig({
     "@layout": fileURLToPath(new URL("./src/components/Layout", import.meta.url)),
   },
 },
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.js",
+  },
   css: {
     preprocessorOptions: {
       scss: {

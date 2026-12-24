@@ -24,6 +24,7 @@ $neutral-100: #fcfcfc;
 .text-16 { font-size: 16px; }
 .text-20 { font-size: 20px; }
 .text-24 { font-size: 24px; }
+.text-32 { font-size: 32px; }
 .text-48 { font-size: 48px; }
 .text-96 { font-size: 96px; }
 .text-128 { font-size: 128px; }
@@ -63,11 +64,11 @@ $neutral-100: #fcfcfc;
   /* hover/active 一律維持白字 */
   --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: #{color.scale(#6666ff, $lightness: -8%)};
-  --bs-btn-hover-border-color: tranasparent;
+  --bs-btn-hover-border-color: transparent;
 
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: #{color.scale(#6666ff, $lightness: -14%)};
-  --bs-btn-active-border-color: tranasparent;
+  --bs-btn-active-border-color: transparent;
 }
 .btn-outlined {
   --bs-btn-color: #6666ff;

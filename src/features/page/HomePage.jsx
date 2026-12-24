@@ -9,7 +9,6 @@ export default function HomePage() {
     <section
       className="d-flex flex-column justify-content-center align-items-center text-center"
       style={{
-        minHeight: "100dvh",
         width: "100%",
         backgroundImage: `url(${bg})`,
         backgroundSize: "contain",
@@ -31,7 +30,7 @@ export default function HomePage() {
           </span>
         </div>
       </Heading>
-      <Button as={Link} to="/scenario/1" className="btn-outlined d-flex align-items-center" data-aos="fade-in" data-aos-easing="linear" data-aos-delay="3000" data-aos-duration="3000">
+      <Button as={Link} to="/scenario/1" className="btn-outlined d-flex align-items-center start-button">
         <span className="me-1">START</span>
         <span className="material-symbols-outlined">arrow_right_alt</span>
       </Button>

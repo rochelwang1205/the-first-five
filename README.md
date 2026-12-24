@@ -1,50 +1,72 @@
 # THE FIRST FIVE: The Post-Grad Financial Navigator
 
-[**Live Demo 連結**](https://rochelwang1205.github.io/the-first-five/)
-[**GitHub Repo 連結**](https://github.com/rochelwang1205/the-first-five)
+[**Live Demo**](https://rochelwang1205.github.io/the-first-five/)
 
+THE FIRST FIVE (TF5) is an online simulator that walks students through four money decisions they may face in the first five years after college: repaying student loans, choosing a retirement contribution, renting a first apartment, and using an unexpected bonus. Each choice gets short feedback on its trade-offs, and the last page recaps the choices and lists resources for learning more.
 
-THE FIRST FIVE (TF5) is an online financial learning simulator that provides university students with a variety of financial situations they might encounter over the next five years. Through scenario-based thinking and relevant resources, it helps the general public improve their financial literacy. The platform utilizes a simple, interactive web interface with visual prompts and guidance for self-reflection.
+THE FIRST FIVE（TF5）是線上財務學習模擬器，帶學生走過畢業後五年內可能遇到的四個財務決定：償還學貸、提撥退休金、租第一間房子，以及運用意外獎金。每個選擇都會說明其中的取捨，最後一頁回顧所有選擇，並提供延伸學習資源。
 
+![TF5 screenshot](./public/images/screenshot.png)
 
-THE FIRST FIVE（TF5）是線上財務學習模擬器，提供大學生各種未來五年內可能遭遇的各種財務狀況，透過情境思考以及相關資源補充，幫助一般大眾提升財務素養（Financial Literacy）。這個平台運用簡單易懂的網頁互動設計，介面視覺循序提示與引導使用者進行自我反思（reflection）。
+> For educational purposes only. This is not financial or investment advice.
+> 內容僅供教育用途，不構成任何財務或投資建議。
 
+## Why we built it
 
-![專案截圖](./public/images/screenshot.png)
+Digital finance is growing quickly and financial fraud is common, yet many people never learn the basics. Younger people in particular face a gap between how they think about money and how they act on it. TF5 lets high school and college students think through these decisions before they have to make them.
 
-## What is THE FIRST FIVE（TF5）？
-This is an online learning simulator that provides various financial application scenarios. Here you may find questions you have never thought about before, think in advance and get some directions and suggested resources.
+## Tech stack
 
-## What led to the creation of TF5?
-In an era of rapid digital financial development and rampant financial fraud, people are generally facing a lack of financial knowledge. This is particularly true for younger generations, who face a gap between their thinking and behavior when it comes to understanding financial products, using digital tools, and financial planning. Therefore, improving financial literacy has become a crucial issue. TF5 was created to empower people to proactively think ahead and grow.
+| Area | Tool |
+| --- | --- |
+| UI | React 19, React Bootstrap, Bootstrap 5 (Sass) |
+| Routing | React Router (hash routes, so GitHub Pages needs no rewrite rules) |
+| State | Zustand, saved in `sessionStorage` |
+| Animation | CSS keyframes, AOS |
+| Build and tests | Vite, Vitest, Testing Library, ESLint |
+| Hosting | GitHub Pages |
 
-## Who can use TF5？
-We hope this platform can help high school and college students who lack knowledge and experience or feel uncertain about their future. Of course, the general public who is interested in financial literacy can also participate in TF5.
+## Getting started
 
-## How to use TF5？
-You can begin a deep reflection journey directly from the homepage, with various real-life scenarios and guidance to help you expand your financial reflection and self-practice. Finally, you'll receive additional online resources to help you continue your exploration and development of financial literacy.
+Requires Node.js 22.22.2 or later (22.x), or 24.15 or later.
 
+```bash
+npm install
+npm run dev
+```
 
-## Tech Stack
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build to `dist/` |
+| `npm run preview` | Serve the build locally |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the tests |
+| `npm run deploy` | Build, then publish `dist/` to the `gh-pages` branch |
 
-* **Framework:** React
-* **Styling:** Bootstrap5
-* **Deployment:** Github Pages
+Merging to `main` does not update the live site. Run `npm run deploy` to publish.
 
-## Future Improvements
+## Project structure
 
-* [ ] **background animation：**  To improve user experience.
+```
+src/
+├── components/Layout/   page frame, navigation, footer
+├── data/scenarios.js    scenario text, options and feedback
+├── features/            one folder or file per page
+├── routes/Router.jsx    routes, generated from the scenario list
+├── store/               the player's choices
+├── styles/              Bootstrap theme and global styles
+└── test/                data checks and full-journey tests
+```
 
-## ref resources
-- 1. https://github.com/3stbn/esteban_site、https://www.youtube.com/watch?v=XGLRr7hrr1w
-- 2. https://github.com/Kamigami55/nextjs-tailwind-contentlayer-blog-starter
-- 3. https://ithelp.ithome.com.tw/users/20130695/ironman/5397
-- 4. https://contentlayer.dev/docs/sources/files/mdx-d747e46d
+To add a scenario, append an entry to `src/data/scenarios.js` with the next `id`, and put its illustration in `src/assets/illustration/`. The route, progress counter and recap follow from the list.
 
-## Team member
+## Team
 
-### Engineer｜Rochelle Wang, Developer. Develop for TF5.
-- GitHub - [Rochelle Wang](https://github.com/rochelwang1205)
-- Twitter - [@RochelWang4](https://twitter.com/RochelWang4)
+- **Rochelle Wang**, engineer: [GitHub](https://github.com/rochelwang1205), [Twitter](https://twitter.com/RochelWang4)
+- **Sophie Wang**, visual designer: visual identity and UI
 
-### Designer｜Sophie Wang,  visual designer. Designing the visual identity and UI for TF5.
+## References
+
+- [esteban_site](https://github.com/3stbn/esteban_site) and its [video](https://www.youtube.com/watch?v=XGLRr7hrr1w)
+- [iThome 鐵人賽系列文章](https://ithelp.ithome.com.tw/users/20130695/ironman/5397)
