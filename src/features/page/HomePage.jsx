@@ -36,6 +36,7 @@ export default function HomePage() {
         <span className="me-1">{home.start}</span>
         <span className="material-symbols-outlined">arrow_right_alt</span>
       </Button>
+      <Link to="/life" className="font-sans fw-semibold mt-4 px-3 py-2 rounded-pill bg-white">{home.life}</Link>
     </section>
   );
 }
