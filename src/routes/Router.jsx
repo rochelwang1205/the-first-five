@@ -28,6 +28,8 @@ export const routes = [
       { path: "*", element: <NotFound />, handle: { fullBleed: true } },          
     ],
   },
+  // 人生模擬是全螢幕的獨立遊戲，不套用網站外框；打開時才下載
+  { path: "/life", lazy: () => import("../life/LifePage"), errorElement: <NotFound /> },
 ];
 
 export const router = createHashRouter(routes);

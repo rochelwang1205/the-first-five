@@ -150,6 +150,7 @@ export default function SummaryPage(){
         style={{ backgroundImage: `url(${feedbackBg})` }} data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-sine"
       >
         <h2 className="fs-hero fw-semibold">{summary.closing}</h2>
+        <Link to="/life" className="font-sans fw-semibold mt-4 px-3 py-2 rounded-pill bg-white">{summary.life}</Link>
       </section>
     </Container>
   );

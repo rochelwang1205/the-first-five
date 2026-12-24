@@ -1,0 +1,67 @@
+.life .bg { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: #6666ff; color: #fff; --edge: #3a3a4d; overflow: hidden; }
+.life .bg-top { display: flex; align-items: center; gap: 8px; } .life .bg-top > b { font-size: 20px; } .life .bg-top > span { font-size: 14px; flex: 1; }
+.life .bg-tool { min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 500; }
+.life .bg-players { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.life .bg-players li { display: flex; flex-direction: column; align-items: center; background: #fff; color: #33334a; border-radius: 14px; border: 2.5px solid var(--edge); padding: 2px 4px 4px; line-height: 1.25; position: relative; text-align: center; transition: transform .2s; }
+.life .bg-players li.on { background: var(--who); opacity: 1; transform: translateY(3px) scale(1.03); } .life .bg-players li:first-child.on { background: #c9c9ff; } .life .bg-players li:nth-child(4).on { background: #dcb4f7; }
+.life .bg-players div { display: grid; font-size: 14px; } .life .bg-players b { display: flex; align-items: center; justify-content: center; gap: 2px; } .life .bg-players span { font-weight: 700; font-variant-numeric: tabular-nums; } .life .bg-players .bad { color: #b3211b; }
+.life .bg-players small { position: absolute; top: 3px; right: 6px; color: #b3211b; display: flex; align-items: center; gap: 1px; font-weight: 700; }
+.life .bump { animation: bg-bump .35s; } @keyframes bg-bump { 40% { transform: scale(1.3); } }
+
+.life .bg-board { position: relative; display: grid; grid-template: repeat(9, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 620px; margin: 0 auto; }
+.life .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; color: #33334a; border: 2px solid var(--edge); border-radius: 9px; line-height: 1.15; overflow: visible; }
+.life .tile b { font-size: 14px; } .life .tile small { color: #55556b; font-size: 13px; font-variant-numeric: tabular-nums; }
+.life .tile.land { border-top: 9px solid var(--group); box-shadow: 0 0 0 1px var(--edge); }
+.life .tile.owned { background: color-mix(in srgb, var(--who) 55%, #fff); } .life .tile.owned small { color: #33334a; font-weight: 700; }
+.life .building { position: absolute; right: -2px; top: -20px; z-index: 1; transform-origin: bottom; animation: bg-grow .4s; } @keyframes bg-grow { from { transform: scaleY(0); } }
+.life .tile.card { background: #ffe07a; } .life .tile.payday { background: #9ff0c4; } .life .tile.game, .life .tile.date { background: #ffc1ba; } .life .tile.stock, .life .tile.travel { background: #b9f3f0; } .life .tile.store { background: #ffd9a0; } .life .tile.tax { background: #d9d9e4; } .life .tile.job { background: #dcdcff; }
+.life .cone { position: absolute; left: -4px; bottom: -4px; background: #ffcc33; border: 2px solid var(--edge); border-radius: 50%; padding: 2px; z-index: 2; }
+.life .picking .tile { animation: bg-glow 1s infinite alternate; } @keyframes bg-glow { to { box-shadow: 0 0 0 4px #ffcc33; } }
+.life .token { position: absolute; width: calc(100% / 6); height: calc(100% / 9); left: calc(var(--x) * 100% / 6); top: calc(var(--y) * 100% / 9); transition: left var(--step) linear, top var(--step) linear; pointer-events: none; z-index: 3; }
+.life .token span { position: absolute; left: calc(var(--dx) * 46% + 1px); top: calc(var(--dy) * 34% + 8%); filter: drop-shadow(0 2px 0 #3a3a4d80); }
+.life .token b { position: absolute; left: 50%; top: calc(12% + 38px); transform: translateX(-50%); padding: 0 7px; border-radius: 9px; background: #33334a; color: #fff; font-size: 13px; line-height: 18px; white-space: nowrap; }
+.life .tile.here { box-shadow: 0 0 0 4px #ffcc33; z-index: 2; }
+.life .recent { width: 100%; display: grid; gap: 5px; } .life .recent li { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 12px; background: #fff; color: #33334a; font-size: 14px; line-height: 1.3; text-align: left; } .life .recent b { display: block; font-size: 13px; } .life .recent em { margin-left: auto; font-weight: 700; white-space: nowrap; } .life .recent .good { color: #0b7a55; } .life .recent .bad { color: #c8322b; }
+.life .token.on { z-index: 4; } .life .token.on span { left: 50%; margin-left: -20px; top: 12%; animation: bg-hop var(--step) ease-out; } @keyframes bg-hop { 45% { transform: translateY(-15px); } }
+
+.life .bg-park { grid-area: 2 / 2 / 9 / 6; width: 100%; height: 100%; background: #5555e8; border: 2.5px solid var(--edge); border-radius: 14px; }
+.life .bg-center { grid-area: 2 / 2 / 9 / 6; display: grid; place-items: center; min-height: 0; z-index: 5; padding: 4px; pointer-events: none; } .life .bg-center > * { pointer-events: auto; }
+.life .pop { width: 100%; max-height: 100%; overflow-y: auto; background: var(--card); color: var(--ink); border: 3px solid var(--edge); border-radius: 20px; box-shadow: 0 5px 0 var(--edge); padding: 14px; display: grid; gap: 9px; justify-items: center; text-align: center; animation: bg-pop .22s cubic-bezier(.3, 1.6, .6, 1); }
+.life .pop.gain { background: #ffe07a; color: #33334a; } @keyframes bg-pop { from { transform: scale(.75); opacity: 0; } }
+.life .pop h2 { font-size: 19px; } .life .pop p { font-size: 15px; line-height: 1.55; }
+.life .opt { width: 100%; min-height: 46px; padding: 6px 12px; border: 2.5px solid var(--blue); border-radius: 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; } .life .opt.plain { border-color: transparent; color: var(--blue); } .life .opt:active:not(:disabled) { background: var(--pale); }
+.life .numbers { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .life .numbers button { display: grid; min-height: 52px; border: 2.5px solid var(--blue); border-radius: 12px; font-weight: 700; line-height: 1.2; }
+.life .idle { display: grid; gap: 8px; justify-items: center; text-align: center; } .life .idle .say { font-weight: 700; font-size: 17px; } .life .ticker { display: flex; align-items: center; gap: 5px; font-size: 14px; } .life .ticker em { color: #fff; } .life .idle .ticker { background: #33334ad9; padding: 2px 14px; border-radius: 14px; }
+.life .flash { background: #ffe07a; color: #33334a; border: 2.5px solid var(--edge); border-radius: 16px; padding: 8px 12px; display: grid; font-size: 14px; animation: bg-pop .3s; } .life .flash b { display: flex; gap: 6px; justify-content: center; align-items: center; font-size: 16px; }
+.life .bg-toast { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); z-index: 8; width: max-content; max-width: 88%; background: #33334a; color: #fff; border-radius: 16px; padding: 8px 16px; font-size: 14px; text-align: center; }
+
+.life .dice { display: flex; gap: 24px; padding: 12px; perspective: 500px; } .life .die { width: 52px; height: 52px; } .life .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.life .cube.rolling { animation: bg-roll .62s cubic-bezier(.2, .7, .4, 1); } @keyframes bg-roll { from { transform: translateY(-46px) rotateX(620deg) rotateY(480deg); } to { transform: var(--end); } }
+.life .face { position: absolute; inset: 0; background: #fff; border: 2.5px solid #3a3a4d; border-radius: 10px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 6px; place-items: center; } .life .face i.on { width: 9px; height: 9px; border-radius: 50%; background: #3a3a4d; } .life .f1 i.on { background: #e0433c; width: 14px; height: 14px; }
+.life .f1 { transform: translateZ(26px); } .life .f6 { transform: rotateY(180deg) translateZ(26px); } .life .f3 { transform: rotateY(90deg) translateZ(26px); } .life .f4 { transform: rotateY(-90deg) translateZ(26px); } .life .f2 { transform: rotateX(90deg) translateZ(26px); } .life .f5 { transform: rotateX(-90deg) translateZ(26px); }
+
+.life .bg-hand { display: grid; gap: 8px; width: 100%; max-width: 620px; margin: 0 auto; } .life .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.life .cards > * { min-height: 50px; border-radius: 12px; } .life .cards button { background: #ffe07a; color: #33334a; border: 2.5px solid var(--edge); display: grid; justify-items: center; align-content: center; font-size: 13px; font-weight: 700; line-height: 1.2; } .life .cards button[aria-pressed="true"] { transform: translateY(-6px); } .life .cards .dim { background: #d6d6ea; } .life .cards > i { border: 2px dashed #ffffff80; }
+.life .throws { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .life .throws .primary { background: #ffcc33; color: #33334a; min-height: 50px; } .life .throws .primary:disabled { opacity: .55; }
+.life .timing { width: 100%; display: grid; gap: 14px; } .life .lane { position: relative; height: 34px; border-radius: 17px; background: #ffc1ba; border: 2.5px solid var(--edge); overflow: hidden; } .life .lane i { position: absolute; inset-block: 0; } .life .lane .ok { left: 30%; width: 40%; background: #ffe07a; } .life .lane .best { left: 44%; width: 12%; background: #5fd38a; } .life .lane b { position: absolute; top: 0; bottom: 0; width: 5px; margin-left: -2px; background: #3a3a4d; }
+
+.life .bg-end .ending-hero > div { padding-top: 40px; } .life .podium { display: grid; gap: 10px; } .life .podium li { display: grid; grid-template-columns: 24px 48px 1fr; align-items: center; gap: 10px; background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 14px; } .life .podium .me { border: 3px solid var(--blue); } .life .podium em { font-size: 22px; font-weight: 700; } .life .podium p { display: flex; justify-content: space-between; } .life .podium .stack i { min-width: 0; }
+.life .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; } .life .race { width: 100%; height: auto; overflow: visible; } .life .race text { font-size: 13px; fill: var(--soft); }
+.life .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; } .life .confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: bg-fall linear 2 both; } @keyframes bg-fall { to { transform: translateY(105dvh) rotate(720deg); } }
+
+@media (min-width: 860px) {
+  .life .bg { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 300px; padding: 0 24px 20px; gap: 12px 24px; } .life .bg-top { grid-column: 1 / -1; } .life .bg-board { grid-area: 2 / 1 / 4 / 2; max-width: 860px; }
+  .life .bg-players { grid-area: 2 / 2; grid-template-columns: 1fr; align-content: start; gap: 12px; } .life .bg-players li { flex-direction: row; gap: 12px; padding: 8px 14px; text-align: left; } .life .bg-players b { justify-content: flex-start; } .life .bg-hand { grid-area: 3 / 2; } .life .cards { grid-template-columns: 1fr 1fr; }
+  .life .bg-center { padding: 12px; } .life .pop { max-width: 440px; padding: 20px; } .life .pop h2 { font-size: 23px; } .life .pop p { font-size: 17px; } .life .pop .face-badge { width: 72px; height: 72px; } .life .opt .face-badge { width: 34px; height: 34px; }
+  .life .tile b { font-size: 17px; } .life .tile small { font-size: 15px; } .life .recent { width: 320px; } .life .recent li { font-size: 16px; padding: 7px 14px; } .life .recent b { font-size: 15px; } .life .recent .face-badge { width: 42px; height: 42px; } .life .idle .say { font-size: 20px; } .life .ticker { font-size: 16px; }
+  .life .token .face-badge { width: 42px; height: 42px; } .life .token.on .face-badge { width: 56px; height: 56px; } .life .token.on span { margin-left: -28px; top: 0; } .life .token b { top: 50px; font-size: 14px; }
+  .life .bg-players .face-badge { width: 52px; height: 52px; } .life .bg-players div { font-size: 17px; }
+}
+/* 手機瀏覽器有網址列時，高度常常不到 720 */
+@media (max-height: 720px) and (max-width: 859px) {
+  .life .bg { gap: 6px; } .life .bg-players .face-badge { width: 26px; height: 26px; } .life .bg-players b svg { display: none; } .life .bg-players li { padding: 3px 2px; flex-direction: row; gap: 1px; } .life .bg-players b { justify-content: flex-start; } .life .bg-players span { text-align: left; font-size: 13px; white-space: nowrap; }
+  .life .tile svg:not(.building) { width: 17px; height: 17px; } .life .tile.land { border-top-width: 6px; } .life .tile b { font-size: 13px; }
+  .life .cards > * { min-height: 44px; } .life .cards svg { width: 15px; height: 15px; } .life .throws .primary { min-height: 46px; padding-block: 4px; }
+  .life .pop { padding: 10px; gap: 6px; } .life .pop h2 { font-size: 17px; } .life .pop p { font-size: 14px; line-height: 1.45; } .life .opt { min-height: 44px; padding-block: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .life .token { transition: none; } .life .confetti { display: none; } }

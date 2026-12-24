@@ -19,6 +19,7 @@ export default {
     line2: "I encountered",
     line3: "these things...",
     start: "START",
+    life: "Life simulator: 22 to 40 (in Chinese)",
   },
   about: {
     title: "About",
@@ -67,6 +68,7 @@ export default {
     recapText: "Here’s a look at the path you took through the simulation. Reflect on why you made these choices and what you might do differently in the real world.",
     noAnswer: "No Answer",
     restart: "Restart My Journey",
+    life: "Go further: life simulator, 22 to 40 (in Chinese)",
     resourcesTitle: ["Continue Your Journey:", "Resources & Next Steps"],
     resourcesText: "This simulation is just the beginning. Use these trusted resources to continue learning and start building your real-life financial plan. The websites are in Chinese.",
     officialTitle: "Official Government Resources",

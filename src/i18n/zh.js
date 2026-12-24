@@ -19,6 +19,7 @@ export default {
     line2: "我遇到了",
     line3: "這些事……",
     start: "開始",
+    life: "人生模擬：22 到 40",
   },
   about: {
     title: "關於",
@@ -67,6 +68,7 @@ export default {
     recapText: "這是你在模擬中走過的路。想想你為什麼這樣選，換作真實生活，你又會怎麼做。",
     noAnswer: "尚未作答",
     restart: "重新開始旅程",
+    life: "走得更遠：人生模擬《22 到 40》",
     resourcesTitle: ["繼續前進：", "資源與下一步"],
     resourcesText: "這個模擬只是開始。善用這些值得信賴的資源繼續學習，著手規劃你真實的財務生活。",
     officialTitle: "政府官方資源",
