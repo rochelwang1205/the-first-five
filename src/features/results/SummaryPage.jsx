@@ -2,9 +2,11 @@ import { Card, Button, Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { findFirstUnanswered, useGameStore } from "../../store/useGameStore";
 import { scenarios } from "../../data/scenarios";
+import { useMessages } from "../../i18n";
 
 export default function SummaryPage(){
   const { choices, reset } = useGameStore();
+  const { summary, scenarios: texts } = useMessages();
   const nextId = findFirstUnanswered(choices);
   const feedbackBg = `${import.meta.env.BASE_URL}background/desktop/home-1440.png`;
   // 淺色底配深色字，白字在這三種底色上讀不清楚
@@ -21,21 +23,19 @@ export default function SummaryPage(){
         {nextId === null ? (
           <>
             <p className="text-center mb-3 text-24 font-sans fw-semibold">
-              🎉 Congratulations on Completing Your Journey!
+              {summary.completeTitle}
             </p>
             <p className="font-sans" style={{ maxWidth: 960, margin: "0 auto" }}>
-              You've successfully navigated some of the biggest financial decisions you may face in the first five years after college.
-              The goal of this simulation wasn't to find the single "right" answer, but to explore the trade-offs and long-term effects of each choice.
-              Every decision, big or small, is a step on your financial path. The most important thing is that you're thinking about it now.
+              {summary.completeText}
             </p>
           </>
         ) : (
           <div className="text-center">
             <p className="mb-3 text-24 font-sans fw-semibold">
-              Your journey isn't finished yet.
+              {summary.incompleteTitle}
             </p>
             <Button as={Link} to={`/scenario/${nextId}`} className="btn-outlined">
-              Continue with scenario {nextId}
+              {summary.continueWith(nextId)}
             </Button>
           </div>
         )}
@@ -45,10 +45,10 @@ export default function SummaryPage(){
         <Card className="border-0">
           <Card.Body className="p-3 p-md-4 p-lg-5">
             <h3 className="d-block mb-2 fs-hero fw-semibold">
-              Your Financial Journey:<br/> A Recap
+              {summary.recapTitle[0]}<br/>{summary.recapTitle[1]}
             </h3>
             <p className="font-sans fs-section mb-4">
-              Here’s a look at the path you took through the simulation. Reflect on why you made these choices and what you might do differently in the real world.
+              {summary.recapText}
             </p>
 
             {/* 小螢幕 1 欄；md 以上 2 欄 → 自動 1x4 / 2x2 */}
@@ -56,7 +56,7 @@ export default function SummaryPage(){
                 {scenarios.map((s, index) => {
                   const choiceKey = choices[s.id];
                   const color = cardColors[index % cardColors.length];
-                  const choiceLabel = s.options.find(o => o.key === choiceKey)?.label;
+                  const text = texts[s.id];
 
                   return (
                     <div className="col" key={s.id}>
@@ -69,14 +69,14 @@ export default function SummaryPage(){
                         }}
                       >
                         <Card.Body className="m-2 m-lg-4">
-                          <div className="mb-2 text-32 fw-bold">{s.title}</div>
+                          <div className="mb-2 text-32 fw-bold">{text.title}</div>
                           <div>
                             {choiceKey ? (
                               <p className="ms-1 font-sans">
-                                {choiceKey}）{choiceLabel}
+                                {choiceKey}）{text.options[choiceKey]}
                               </p>
                             ) : (
-                              <span>No Answer</span>
+                              <span>{summary.noAnswer}</span>
                             )}
                           </div>
                         </Card.Body>
@@ -96,7 +96,7 @@ export default function SummaryPage(){
                 variant="outline-primary"
                 className="d-inline-flex align-items-center justify-content-center btn-outlined"
               >
-                <span className="me-1">Restart My Journey</span>
+                <span className="me-1">{summary.restart}</span>
                 <span className="material-symbols-outlined">arrow_right_alt</span>
               </Button>
             </div>
@@ -106,36 +106,40 @@ export default function SummaryPage(){
 
       <section className="bg-light rounded-4 p-3 p-md-4 p-lg-5 mb-4 mb-md-5">
         <header className="mb-3 mb-md-4" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-sine">
-          <h2 className="fs-hero fw-semibold mb-2">Continue Your Journey: <br/>Resources &amp; Next Steps</h2>
+          <h2 className="fs-hero fw-semibold mb-2">{summary.resourcesTitle[0]}<br/>{summary.resourcesTitle[1]}</h2>
           <p className="font-sans fs-section mb-0">
-            This simulation is just the beginning. Use these trusted resources to continue learning and start building your real-life financial plan.
+            {summary.resourcesText}
           </p>
         </header>
 
         <div className="font-sans" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-sine">
           <div className="mb-3">
-            <h3 className="text-primary fs-cardtitle">Official Government &amp; Non-Profit Resources</h3>
+            <h3 className="text-primary fs-cardtitle">{summary.officialTitle}</h3>
             <ul className="fs-lead mb-0">
-              <li><a href="https://studentaid.gov/" className="fw-semibold text-decoration-none">StudentAid.gov</a>: The official U.S. government resource for managing federal student loans. Use their loan simulator with your real numbers.</li>
-              <li><a href="https://www.consumerfinance.gov/consumer-tools/" className="fw-semibold text-decoration-none">Consumer Financial Protection Bureau (CFPB)</a>: Clear, unbiased info on credit cards, loans, mortgages, and more.</li>
-              <li><a href="https://www.investor.gov/" className="fw-semibold text-decoration-none">Investor.gov</a>: SEC’s resource to help you invest wisely and avoid fraud.</li>
+              {summary.official.map(({ href, name, text }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noreferrer" className="fw-semibold text-decoration-none">{name}</a>
+                  <br />
+                  {text}
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="mb-3">
-            <h3 className="text-primary fs-cardtitle">Recommended Books for Your Financial Bookshelf</h3>
+            <h3 className="text-primary fs-cardtitle">{summary.booksTitle}</h3>
             <ul className="fs-lead mb-0">
-              <li><span className="text-primary fw-semibold">"The Psychology of Money"</span> – Morgan Housel</li>
-              <li><span className="text-primary fw-semibold">"I Will Teach You to Be Rich"</span> – Ramit Sethi</li>
-              <li><span className="text-primary fw-semibold">"The Simple Path to Wealth"</span> – JL Collins</li>
+              {summary.books.map(([title, author]) => (
+                <li key={title}><span className="text-primary fw-semibold">{title}</span> – {author}</li>
+              ))}
             </ul>
+            <p className="mt-2 mb-0">{summary.booksNote}</p>
           </div>
 
           <div>
-            <h3 className="text-primary fs-cardtitle">Financial Communities &amp; Support</h3>
+            <h3 className="text-primary fs-cardtitle">{summary.supportTitle}</h3>
             <ul className="fs-lead mb-0">
-              <li>Your University's Financial Aid Office: personalized counseling and workshops.</li>
-              <li>The r/personalfinance Subreddit: community Q&amp;A and their famous Prime Directive flowchart.</li>
+              {summary.support.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -145,7 +149,7 @@ export default function SummaryPage(){
         className={`h-screen-section d-flex flex-column justify-content-center align-items-center text-center p-4 p-md-0 bg-contain-bottom`}
         style={{ backgroundImage: `url(${feedbackBg})` }} data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-sine"
       >
-        <h2 className="fs-hero fw-semibold">Knowledge is the best investment you can make. Good luck!</h2>
+        <h2 className="fs-hero fw-semibold">{summary.closing}</h2>
       </section>
     </Container>
   );

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { beforeEach, expect, test } from "vitest";
 import { scenarios } from "../data/scenarios";
+import { messages, useLanguage } from "../i18n";
 import { routes } from "../routes/Router";
 import { useGameStore } from "../store/useGameStore";
 
@@ -15,30 +16,46 @@ const open = (path) => {
 beforeEach(() => {
   sessionStorage.clear();
   useGameStore.getState().reset();
+  useLanguage.getState().setLanguage("en");
 });
 
-test("a full journey goes from the reminder to a recap of every choice", async () => {
+test.each(["en", "zh"])("a full journey in %s goes from the reminder to a recap of every choice", async (language) => {
+  useLanguage.getState().setLanguage(language);
+  const { reminder, home, scenario, scenarios: texts, summary } = messages[language];
   const user = userEvent.setup();
   const router = open("/");
 
-  await user.click(screen.getByRole("button", { name: "I understand" }));
-  await user.click(screen.getByRole("button", { name: /START/ }));
+  await user.click(screen.getByRole("button", { name: reminder.confirm }));
+  await user.click(screen.getByRole("button", { name: new RegExp(home.start) }));
 
-  for (const s of scenarios) {
-    expect(await screen.findByRole("heading", { name: s.title })).toBeInTheDocument();
-    const submit = screen.getByRole("button", { name: /Next|See Summary/ });
+  for (const { id } of scenarios) {
+    expect(await screen.findByRole("heading", { name: texts[id].title })).toBeInTheDocument();
+    const submit = screen.getByRole("button", { name: new RegExp(`${scenario.next}|${scenario.summary}`) });
     expect(submit).toBeDisabled();
     await user.click(screen.getAllByRole("radio")[1]);
-    expect(screen.getByRole("status")).toHaveTextContent(s.feedback.B);
+    expect(screen.getByRole("status")).toHaveTextContent(texts[id].feedback.B);
     await user.click(submit);
   }
 
   expect(router.state.location.pathname).toBe("/summary");
-  expect(screen.getByText(/Congratulations/)).toBeInTheDocument();
-  expect(screen.queryByText("No Answer")).not.toBeInTheDocument();
-  for (const s of scenarios) {
-    expect(screen.getByText(`B）${s.options[1].label}`)).toBeInTheDocument();
+  expect(screen.getByText(summary.completeTitle)).toBeInTheDocument();
+  expect(screen.queryByText(summary.noAnswer)).not.toBeInTheDocument();
+  for (const { id } of scenarios) {
+    expect(screen.getByText(`B）${texts[id].options.B}`)).toBeInTheDocument();
   }
+});
+
+test("switching language keeps the page and the selected option, and is remembered", async () => {
+  const user = userEvent.setup();
+  open("/scenario/2");
+  await user.click(screen.getAllByRole("radio")[0]);
+  await user.click(screen.getByRole("button", { name: "中文" }));
+
+  expect(screen.getByRole("heading", { name: messages.zh.scenarios[2].title })).toBeInTheDocument();
+  expect(screen.getAllByRole("radio")[0]).toBeChecked();
+  expect(document.documentElement.lang).toBe("zh-Hant-TW");
+  expect(document.title).toBe(messages.zh.documentTitle);
+  expect(JSON.parse(localStorage.getItem("tf5-language")).state.language).toBe("zh");
 });
 
 test("options can be chosen with the keyboard", async () => {

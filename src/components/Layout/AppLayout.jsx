@@ -1,11 +1,21 @@
+import { useEffect } from "react";
 import { Outlet, Link, ScrollRestoration, useMatches } from "react-router-dom";
 import { Container, Navbar, Nav } from "react-bootstrap";
 import AOSProvider from "../../styles/AOSProvider";
+import { htmlLang, useLanguage, useMessages } from "../../i18n";
 
 export default function AppLayout() {
   const matches = useMatches();
+  const { language, setLanguage } = useLanguage();
+  const { documentTitle, nav, footer } = useMessages();
+  const otherLanguage = language === "zh" ? "en" : "zh";
   const fullBleed = !!matches.at(-1)?.handle?.fullBleed;
   const logo = `${import.meta.env.BASE_URL}logo-typography.svg`;
+
+  useEffect(() => {
+    document.documentElement.lang = htmlLang[language];
+    document.title = documentTitle;
+  }, [language, documentTitle]);
 
   return (
     <AOSProvider>
@@ -29,10 +39,18 @@ export default function AppLayout() {
             </Navbar.Brand>
             <Nav className="ms-auto flex-row gap-3">
               <Nav.Link as={Link} to="/about">
-                ABOUT
+                {nav.about}
               </Nav.Link>
               <Nav.Link as={Link} to="/faq">
-                FAQs
+                {nav.faq}
+              </Nav.Link>
+              <Nav.Link
+                as="button"
+                type="button"
+                lang={htmlLang[otherLanguage]}
+                onClick={() => setLanguage(otherLanguage)}
+              >
+                {otherLanguage === "zh" ? "中文" : "English"}
               </Nav.Link>
             </Nav>
           </Container>
@@ -47,10 +65,9 @@ export default function AppLayout() {
         >
           <Container>
             <p className="text-center mb-0 text-white text-12 text-sm-16">
-              For educational and informational purposes only.
+              {footer[0]}
               <br />
-              This is not investment advice. You are solely responsible for your
-              own financial decisions.
+              {footer[1]}
             </p>
           </Container>
         </footer>
