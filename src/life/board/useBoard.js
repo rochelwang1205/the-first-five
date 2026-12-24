@@ -9,10 +9,11 @@ export const useBoard = create(
       tick: 0, // 每次改變都加一，動畫靠它知道該重新開始
       records: [],
       sound: true,
-      fast: false,
+      pace: 1, // 0 慢、1 一般、2 快
       begin: (options) => set({ game: createGame(options), tick: get().tick + 1 }),
       quit: () => set({ game: null }),
-      toggle: (key) => set({ [key]: !get()[key] }),
+      toggleSound: () => set({ sound: !get().sound }),
+      nextPace: () => set({ pace: (get().pace + 1) % 3 }),
       act: (change) => {
         const { game, tick, records } = get();
         if (!game) return undefined;
@@ -28,9 +29,9 @@ export const useBoard = create(
     {
       name: "tf5-board",
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ game, records, sound, fast }) => ({ game, records, sound, fast }),
+      partialize: ({ game, records, sound, pace }) => ({ game, records, sound, pace }),
       version: BOARD_VERSION,
-      migrate: (old) => ({ game: null, records: old?.records ?? [], sound: old?.sound ?? true, fast: old?.fast ?? false }),
+      migrate: (old) => ({ game: null, records: old?.records ?? [], sound: old?.sound ?? true, pace: old?.pace ?? 1 }),
     },
   ),
 );

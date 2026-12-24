@@ -91,7 +91,7 @@ describe("大富翁模式：畫面", () => {
   beforeEach(() => {
     localStorage.clear();
     useLife.setState({ view: "title", run: null });
-    useBoard.setState({ game: null, records: [], sound: false, fast: true });
+    useBoard.setState({ game: null, records: [], sound: false, pace: 2 });
   });
 
   test("從標題開局、看道具說明、擲骰子走到下一格", async () => {

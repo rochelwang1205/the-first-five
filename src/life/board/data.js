@@ -45,9 +45,9 @@ export const TALENTS = {
 };
 
 export const RIVALS = {
-  zhe: { name: "阿哲", color: "#ffcc33", talent: "lucky", style: { invest: 0.75, build: 0.75, risk: 0.6, love: 0.5, keep: 12 }, says: ["這次一定發！", "我有內線消息，真的。", "錢再賺就有。"] },
-  yun: { name: "小芸", color: "#6ae5df", talent: "saver", style: { invest: 0.7, build: 0.8, risk: 0.25, love: 0.6, keep: 25 }, says: ["先算一下報酬率。", "紀律比運氣重要。", "這個我記帳囉。"] },
-  lin: { name: "林姐", color: "#c792ea", talent: "worker", style: { invest: 0.45, build: 1, risk: 0.35, love: 0.6, keep: 15 }, says: ["買地要看捷運。", "年輕人，過路費。", "我當年一坪才十萬。"] },
+  zhe: { name: "阿哲", color: "#ffb800", talent: "lucky", style: { invest: 0.75, build: 0.75, risk: 0.6, love: 0.5, keep: 12 }, says: ["這次一定發！", "我有內線消息，真的。", "錢再賺就有。"] },
+  yun: { name: "小芸", color: "#19c2b5", talent: "saver", style: { invest: 0.7, build: 0.8, risk: 0.25, love: 0.6, keep: 25 }, says: ["先算一下報酬率。", "紀律比運氣重要。", "這個我記帳囉。"] },
+  lin: { name: "林姐", color: "#b46be8", talent: "worker", style: { invest: 0.45, build: 1, risk: 0.35, love: 0.6, keep: 15 }, says: ["買地要看捷運。", "年輕人，過路費。", "我當年一坪才十萬。"] },
 };
 
 // 命運卡。fx：cash 現金、heart 幸福、salary 薪水、item 道具、stock 持股張數比例變動、each 向每人收、back/go 移動、

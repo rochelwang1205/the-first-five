@@ -10,7 +10,7 @@ const HAIR = [
 ];
 
 /** 站立的人物。face：happy、calm、sad、tired；scale 可以做成小孩。 */
-export function Figure({ x, y, scale = 1, hair = 0, hairColor = "#3a3a4d", top = "#6666ff", bottom = "#3a3a4d", skin = "#ffd9bd", face = "calm", sweat, bandage, arm }) {
+export function Figure({ x, y, scale = 1, hair = 0, hairColor = "#3a3a4d", top = "#6666ff", bottom = "#3a3a4d", skin = "#ffd9bd", face = "calm", sweat, bandage, arm, gear }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <ellipse cx="0" cy="2" rx="22" ry="4" fill="#000" opacity=".12" />
@@ -21,7 +21,7 @@ export function Figure({ x, y, scale = 1, hair = 0, hairColor = "#3a3a4d", top =
       <path d="M-18-26v-26c0-8 7-12 18-12s18 4 18 12v26z" fill={top} stroke={INK} strokeWidth="2.500" strokeLinejoin="round" />
       <g transform="translate(0 -80)">
         {hair === 2 && <path d="M-19 0h38v24h-38z" fill={hairColor} />}
-        <Head hair={hair} hairColor={hairColor} skin={skin} face={face} />
+        <Head hair={hair} hairColor={hairColor} skin={skin} face={face} gear={gear} />
         {sweat && <path d="M24-14c4 5 5 8 2 10s-6-1-5-4c0-2 1-4 3-6z" fill="#6AE5DF" stroke={INK} strokeWidth="1.500" />}
         {bandage && <path d="M7-15l9 5" stroke="#fff" strokeWidth="6" strokeLinecap="round" />}
       </g>
@@ -29,7 +29,14 @@ export function Figure({ x, y, scale = 1, hair = 0, hairColor = "#3a3a4d", top =
   );
 }
 
-function Head({ hair, hairColor, skin, face }) {
+// 讓常出現的人一眼就認得出來
+const GEAR = {
+  cap: <g stroke={INK} strokeWidth="2.500" strokeLinejoin="round"><path d="M-19-8C-19-24-10-30 0-30s19 6 19 22z" fill="#e8483f" /><path d="M2-9h24c3 0 3 5 0 5H4z" fill="#b8322b" /><path d="M-4-22h8v7h-8z" fill="#fff" strokeWidth="1.500" /></g>,
+  glasses: <g><circle cy="-31" r="8" fill="#22223a" stroke={INK} strokeWidth="2.500" /><g fill="#ffffffb0" stroke="#fff" strokeWidth="5"><circle cx="-7.500" r="6" /><circle cx="7.500" r="6" /></g><g fill="none" stroke={INK} strokeWidth="2.500"><circle cx="-7.500" r="6.500" /><circle cx="7.500" r="6.500" /></g><g fill={INK}><circle cx="-7.500" r="2" /><circle cx="7.500" r="2" /></g></g>,
+  earrings: <g stroke={INK} strokeWidth="1.500"><circle cx="-19" cy="10" r="4.500" fill="#ffd23f" /><circle cx="19" cy="10" r="4.500" fill="#ffd23f" /><path d="M-6 7c3-3 9-3 12 0-3 5-9 5-12 0z" fill="#d6204b" /></g>,
+};
+
+export function Head({ hair, hairColor, skin, face, gear }) {
   const mouth = { happy: "M-6 7c3 5 9 5 12 0", calm: "M-4 8h8", sad: "M-5 10c3-4 7-4 10 0", tired: "M-4 9c2-1 6-1 8 0" }[face];
   return (
     <>
@@ -40,6 +47,7 @@ function Head({ hair, hairColor, skin, face }) {
       <path d={mouth} stroke={INK} strokeWidth="2.200" fill="none" strokeLinecap="round" />
       <g fill="#ff8a80" opacity=".55"><circle cx="-12" cy="5" r="3" /><circle cx="12" cy="5" r="3" /></g>
       {HAIR[hair](hairColor)}
+      {GEAR[gear]}
     </>
   );
 }

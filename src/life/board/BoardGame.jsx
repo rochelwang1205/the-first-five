@@ -9,10 +9,12 @@ import { play } from "./sound";
 import { useBoard } from "./useBoard";
 
 /** 格子編號換成 6 欄 9 列外框上的位置。 */
+const PACE = [["慢", 1.6], ["一般", 1], ["快", 0.4]];
 const cell = (i) => (i < 6 ? [i, 0] : i < 13 ? [5, i - 5] : i < 19 ? [18 - i, 8] : [0, 26 - i]);
 
 export default function BoardGame({ onExit }) {
-  const { game: g, tick, act, sound, fast, toggle } = useBoard();
+  const { game: g, tick, act, sound, pace, toggleSound, nextPace } = useBoard();
+  const scale = PACE[pace][1];
   const [walk, setWalk] = useState(null); // 走路動畫：{ tick, pos, rolling }
   const [panel, setPanel] = useState(null); // 玩家點開的道具或格子
   const [toast, setToast] = useState(null);
@@ -25,36 +27,36 @@ export default function BoardGame({ onExit }) {
   // 回合推進：走路動畫、電腦對手的思考時間
   useEffect(() => {
     const timers = [];
-    const pace = fast ? 0.45 : 1;
-    const later = (ms, run) => timers.push(setTimeout(run, ms * pace));
+    // 自己的走路速度固定，只有對手的回合會跟著快慢設定
+    const later = (ms, run) => timers.push(setTimeout(run, mine ? ms : ms * scale));
     if (g.phase === "moving") {
       const { path, dice, ride } = g.move;
-      const wait = ride || !dice.length ? 100 : mine ? 750 : 480;
-      const step = ride ? 500 : mine ? 170 : 95;
+      const wait = ride || !dice.length ? 100 : mine ? 750 : 1000;
+      const step = ride ? 500 : mine ? 170 : 230;
       if (!ride) play("dice");
       setWalk({ tick, pos: g.move.from, rolling: true });
       path.forEach((pos, i) => later(wait + i * step, () => { setWalk({ tick, pos, rolling: false }); play(pos === 0 ? "coin" : "step"); }));
-      later(wait + path.length * step + 160, () => act(arrive));
+      later(wait + path.length * step + (mine ? 160 : 350), () => act(arrive));
     } else if (!mine && g.phase === "ready") {
-      later(300, () => {
+      later(g.usedItem ? 1900 : 900, () => {
         const plan = aiTurn(structuredClone(g));
         const said = act((d) => (plan.item ? playItem(d, plan.item, plan.choice) : roll(d, plan.dice)));
         if (plan.item) { play("card"); setToast(`${me.name}用了${ITEMS[plan.item].name}：${said}`); }
       });
-    } else if (!mine && g.phase === "prompt") later(320, () => act((d) => answer(d, aiAnswer(d))));
+    } else if (!mine && g.phase === "prompt") later(1300, () => act((d) => answer(d, aiAnswer(d))));
     else if (g.phase === "done") {
       const { cash = 0, heart = 0 } = g.result.fx;
       if (mine || g.result.to === "me") play(cash < 0 && g.result.to !== "me" ? "pay" : cash > 0 || heart > 0 || g.result.to === "me" ? "coin" : "card");
-      if (!mine) later(g.result.to === "me" ? 1500 : g.result.text === "這次先觀望。" ? 250 : 950, () => act(endTurn));
+      if (!mine) later(g.result.to === "me" ? 3200 : g.result.text === "這次先觀望。" ? 1100 : 2500, () => act(endTurn));
     } else if (g.phase === "end") play("win");
     return () => timers.forEach(clearTimeout);
   // tick 代表整個遊戲狀態，其他值都跟著它變
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tick, fast]);
+  }, [tick, pace]);
 
   useEffect(() => {
     if (!toast) return undefined;
-    const id = setTimeout(() => setToast(null), 2200);
+    const id = setTimeout(() => setToast(null), 2600);
     return () => clearTimeout(id);
   }, [toast]);
 
@@ -68,12 +70,12 @@ export default function BoardGame({ onExit }) {
   const news = g.news && NEWS.find((n) => n.id === g.news);
 
   return (
-    <div className="bg" style={{ "--step": `${(mine ? 170 : 95) * (fast ? 0.45 : 1)}ms` }}>
+    <div className="bg" style={{ "--step": `${mine ? 170 : 230 * scale}ms` }}>
       <header className="bg-top">
         <button type="button" className="icon" aria-label="回到標題" onClick={onExit}><Icon name="back" /></button>
         <b>{ageOf(g)} 歲</b><span>第 {g.round}／{g.rounds} 回合</span>
-        <button type="button" className="bg-tool" aria-pressed={fast} onClick={() => toggle("fast")}>{fast ? "快速" : "一般"}</button>
-        <button type="button" className="bg-tool" aria-pressed={sound} onClick={() => toggle("sound")}>{sound ? "有聲" : "靜音"}</button>
+        <button type="button" className="bg-tool" onClick={nextPace}>對手：{PACE[pace][0]}</button>
+        <button type="button" className="bg-tool" aria-pressed={sound} onClick={toggleSound}>{sound ? "有聲" : "靜音"}</button>
       </header>
       <ol className="bg-players">
         {g.players.map((p) => (
@@ -88,7 +90,7 @@ export default function BoardGame({ onExit }) {
         {g.players.map((p, n) => {
           const pos = p === me && moving ? live?.pos ?? g.move.from : p.pos;
           const [x, y] = cell(pos);
-          return <div key={p.id} className={`token${p === me ? " on" : ""}`} style={{ "--x": x, "--y": y, "--dx": n % 2, "--dy": n >> 1, "--who": p.color }}><span key={p === me ? pos : 0}><Face p={p} size={30} /></span></div>;
+          return <div key={p.id} className={`token${p === me ? " on" : ""}`} style={{ "--x": x, "--y": y, "--dx": n % 2, "--dy": n >> 1, "--who": p.color }}><span key={p === me ? pos : 0}><Face p={p} size={p === me ? 40 : 30} /></span>{p === me && <b>{p.human ? "你" : p.name}</b>}</div>;
         })}
         <svg className="bg-park" viewBox="0 0 240 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <circle cx="188" cy="58" r="24" fill="#ffcc33" /><path d="M26 74c0-12 16-15 21-5 9-5 19 1 18 11H26z" fill="#fff" opacity=".9" />
@@ -120,7 +122,7 @@ function Tile({ g, t, i, onTap }) {
   const own = g.land[i];
   const owner = own && g.players.find((p) => p.id === own.owner);
   return (
-    <button type="button" className={`tile ${t.kind}${owner ? " owned" : ""}`} onClick={onTap} style={{ gridColumn: x + 1, gridRow: y + 1, "--group": GROUPS[t.group]?.color, "--who": owner?.color }}>
+    <button type="button" className={`tile ${t.kind}${owner ? " owned" : ""}${current(g).pos === i && (g.phase === "prompt" || g.phase === "done") ? " here" : ""}`} onClick={onTap} style={{ gridColumn: x + 1, gridRow: y + 1, "--group": GROUPS[t.group]?.color, "--who": owner?.color }}>
       {t.kind === "land" ? <>{owner && <Building level={own.level} color={owner.color} />}<b>{t.name}</b><small>{owner ? `租${rentOf(g, i)}` : t.price}</small></> : <><Icon name={t.icon} size={22} /><b>{t.name}</b></>}
       {g.blocks.includes(i) && <span className="cone"><Icon name="scam" size={16} /></span>}
     </button>
@@ -160,19 +162,22 @@ function Center({ g, me, mine, ask, live, moving, news, panel, setPanel, choose,
   if (g.phase === "done") {
     const { title, text, fx, to } = g.result;
     return (
-      <Pop key={tick} who={!mine && me} title={mine ? title : `${me.name}：${title}`} text={to === "me" ? `你收到過路費！${text}` : text} tone={to === "me" ? "gain" : ""}>
+      <Pop key={tick} who={!mine && me} title={mine ? title : `${me.name}：${title}`} text={to === "me" ? `你收到過路費！${text}` : mine ? text : text.replaceAll("你", me.name)} tone={to === "me" ? "gain" : ""}>
         <Effects fx={fx} />
-        {mine && <button type="button" className="primary wide" onClick={next}>繼續</button>}
+        {mine ? <button type="button" className="primary wide" onClick={next}>繼續</button> : <button type="button" className="opt plain" onClick={next}>下一位</button>}
       </Pop>
     );
   }
+  if (!mine && g.phase === "prompt") return <Pop key={tick} who={me} title={`${me.name}走到${TILES[me.pos].name}`} text={ask.title === TILES[me.pos].name ? ask.text : ask.title} ><p className="muted">正在考慮…</p></Pop>;
   const dice = g.move?.dice.length ? g.move.dice : [1, 1];
   const last = g.prices.at(-2) ?? g.price;
   return (
     <div className="idle">
       {news && !moving && <div className="flash"><b><Icon name="news" size={16} />{news.title}</b><span>{news.text}</span></div>}
-      <div className="dice">{dice.map((v, i) => <Die key={i} value={v} rolling={moving && (live?.rolling ?? true)} spin={moving ? g.round * 10 + g.turn : 0} />)}</div>
-      <p className="say">{moving ? (live && !live.rolling && g.move.pay > 0 && live.pos < 8 ? `領薪水 +${g.move.pay} 萬` : `${mine ? "你" : me.name}骰出 ${dice.reduce((a, b) => a + b, 0)} 點`) : mine ? "換你了，要丟幾顆？" : RIVALS[me.id].says[g.round % 3]}</p>
+      {mine && !moving && g.recent?.length > 0 && <ul className="recent" aria-label="對手剛剛做了什麼">{g.recent.map((r) => { const p = g.players.find((q) => q.id === r.id); return <li key={r.id}><Face p={p} size={30} /><span><b>{p.name}</b>{r.title}</span>{r.cash !== 0 && <em className={r.to === "me" || r.cash > 0 ? "good" : "bad"}>{r.to === "me" ? `給你 ${-r.cash}` : `${r.cash > 0 ? "+" : "−"}${Math.abs(r.cash)}`}</em>}</li>; })}</ul>}
+      {!(mine && !moving && g.recent?.length > 0) && <div className="dice">{dice.map((v, i) => <Die key={i} value={v} rolling={moving && (live?.rolling ?? true)} spin={moving ? g.round * 10 + g.turn : 0} />)}</div>}
+      <p className="say">{moving ? (live && !live.rolling && g.move.pay > 0 && live.pos < 8 ? `領薪水 +${g.move.pay} 萬` : `${mine ? "你" : me.name}骰出 ${dice.reduce((a, b) => a + b, 0)} 點`) : mine ? "換你了，要丟幾顆？" : `輪到${me.name}`}</p>
+      {!mine && !moving && <p>「{RIVALS[me.id].says[g.round % 3]}」</p>}
       {g.move?.blocked && live && !live.rolling && <p className="say">被路障攔下來了！</p>}
       <p className="ticker"><Icon name="market" size={16} />股價 {g.price.toFixed(1)} <em className={g.price >= last ? "good" : "bad"}>{g.price >= last ? "▲" : "▼"}{Math.abs((g.price / last - 1) * 100).toFixed(0)}%</em></p>
       <p className="ticker">你的總分 {score(g, g.players[0])}</p>

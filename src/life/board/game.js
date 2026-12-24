@@ -15,7 +15,7 @@ export function createGame({ name = "小五", look = 0, talent = "saver", rounds
   const g = {
     rng: seed | 0, round: 1, rounds, turn: 0, phase: "ready",
     land: {}, blocks: [], price: 10, prices: [10], rentRate: 1, rentUntil: 0, deck: [], news: null,
-    prompt: null, result: null, move: null, usedItem: false, players: [], history: [],
+    prompt: null, result: null, move: null, usedItem: false, recent: [], players: [], history: [],
   };
   const base = { cash: 120, shares: 0, pos: 0, salary: 38, heart: 0, items: [], double: false, paidRent: 0, gotRent: 0, laps: 0 };
   g.players = [
@@ -262,7 +262,7 @@ export function answer(g, choice) {
   const tile = TILES[t];
   const { kind } = g.prompt;
   if (kind !== "game" && choice < 100 && promptOf(g).options[choice]?.off) return;
-  const skip = () => finish(g, tile.name, "這次先觀望。");
+  const skip = () => finish(g, `在${tile.name}觀望`, "這次先觀望。");
 
   if (kind === "buy") {
     if (choice !== 0) return skip();
@@ -354,6 +354,10 @@ function applyCard(g, p, title, text, fx) {
 /** 結束這一位的回合。全員走完就進入下一回合：股價變動、大事件、紀錄分數。 */
 export function endTurn(g) {
   if (g.phase !== "done") return;
+  const p = current(g);
+  // 記下這一位做了什麼，輪到玩家時可以回顧
+  if (p.human) g.recent = [];
+  else (g.recent ??= []).push({ id: p.id, tile: p.pos, title: g.result.title, cash: g.result.fx.cash ?? 0, to: g.result.to });
   g.result = null; g.prompt = null; g.usedItem = false; g.news = null;
   g.turn += 1;
   g.phase = "ready";

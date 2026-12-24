@@ -1,7 +1,25 @@
 import { useEffect, useRef, useState } from "react";
-import Portrait from "../ui/Person";
+import { Head } from "../ui/Person";
+import { LOOKS } from "../ui/looks";
 
-export const Face = ({ p, size, mood = "happy" }) => <Portrait who={p.id} look={p.look} size={size} face={mood} />;
+// 每個人有自己的底色和外框形狀，縮小成棋子時也分得出來
+const FRAME = {
+  me: <circle r="35" />,
+  zhe: <rect x="-33" y="-33" width="66" height="66" rx="11" />,
+  yun: <path d="M0-39 34-19V19L0 39-34 19V-19z" />,
+  lin: <path d="M0-41 41 0 0 41-41 0z" />,
+};
+const BASE = { me: "#bcd0ff", zhe: "#ffb800", yun: "#19c2b5", lin: "#b46be8" };
+
+export function Face({ p, size, mood = "happy" }) {
+  const look = p.id === "me" ? LOOKS.me(p.look) : LOOKS[p.id];
+  return (
+    <svg className="face-badge" width={size} height={size} viewBox="-43 -43 86 86" aria-hidden="true">
+      <g fill={BASE[p.id]} stroke="#3a3a4d" strokeWidth="4" strokeLinejoin="round">{FRAME[p.id]}</g>
+      <g transform="translate(0 5) scale(1.12)"><Head {...look} skin="#ffd9bd" face={mood} /></g>
+    </svg>
+  );
+}
 
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const TURN = { 1: "rotateX(0deg) rotateY(0deg)", 2: "rotateX(-90deg)", 3: "rotateY(-90deg)", 4: "rotateY(90deg)", 5: "rotateX(90deg)", 6: "rotateY(180deg)" };
