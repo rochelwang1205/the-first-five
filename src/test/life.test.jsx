@@ -123,7 +123,7 @@ describe("22 到 40：畫面", () => {
     open("/home");
     await user.click(screen.getByRole("link", { name: /22/ }));
     // 遊戲打開時才下載，第一次會比較久
-    await user.click(await screen.findByRole("button", { name: "開始新的人生" }, { timeout: 10000 }));
+    await user.click(await screen.findByRole("button", { name: "人生模擬模式" }, { timeout: 10000 }));
     await user.type(screen.getByLabelText("名字"), "阿綠");
     await user.click(screen.getByRole("button", { name: "開始人生" }));
 

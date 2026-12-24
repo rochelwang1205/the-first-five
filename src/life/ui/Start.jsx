@@ -10,20 +10,29 @@ import { ACHIEVEMENTS } from "../data/achievements";
 import { CITIES } from "../engine/params";
 import { ageAt } from "../engine/time";
 import { Segments } from "./parts";
+import { ageOf } from "../board/game";
+import { useBoard } from "../board/useBoard";
 
 export function Title({ exit }) {
   const { run, book, go } = useLife();
+  const game = useBoard((x) => x.game);
+  const playing = game && game.phase !== "end";
   const active = run && run.phase !== "end";
   return (
     <div className="title">
       <TitleArt />
       <div className="title-body">
         <h1>22 到 40</h1>
-        <p>從第一份薪水開始，走過七十二個季節。每一個選擇，都會留在你的人生裡。</p>
+        <p>擲骰子走過十八年：買地、收過路費、翻命運卡，看誰的四十歲最精彩。</p>
         <div className="title-actions">
-          {active && <button type="button" className="primary" onClick={() => go("play")}>繼續 {run.name} 的人生（{ageAt(run.q)} 歲）<Icon name="next" /></button>}
-          {run?.phase === "end" && <button type="button" className="primary" onClick={() => go("play")}>回顧 {run.name} 的四十歲<Icon name="next" /></button>}
-          <button type="button" className={active ? "ghost" : "primary"} onClick={() => go("create")}>開始新的人生</button>
+          {playing && <button type="button" className="primary" onClick={() => go("board")}>繼續大富翁（{ageOf(game)} 歲）<Icon name="next" /></button>}
+          <button type="button" className={playing ? "ghost" : "primary"} onClick={() => go("board-new")}>{playing ? "重新開一局大富翁" : "玩大富翁模式"}</button>
+        </div>
+        <div className="title-actions">
+          <p className="muted">喜歡慢慢規劃？人生模擬模式會一季一季算薪水、稅和房貸。</p>
+          {active && <button type="button" className="ghost" onClick={() => go("play")}>繼續 {run.name} 的人生（{ageAt(run.q)} 歲）<Icon name="next" /></button>}
+          {run?.phase === "end" && <button type="button" className="ghost" onClick={() => go("play")}>回顧 {run.name} 的四十歲<Icon name="next" /></button>}
+          <button type="button" className="ghost" onClick={() => go("create")}>人生模擬模式</button>
         </div>
         {book.runs.length > 0 && (
           <section className="past">
@@ -33,7 +42,7 @@ export function Title({ exit }) {
           </section>
         )}
         <p className="fine">
-          制度與金額以 2026 年 12 月查得的台灣規定為準，投資報酬與部分物價是遊戲假設。內容僅供教育用途，不構成投資建議。
+          人生模擬的制度與金額以 2026 年 12 月查得的台灣規定為準，投資報酬與部分物價是遊戲假設；大富翁的金額都是遊戲設定。內容僅供教育用途，不構成投資建議。
           {exit && <> {exit}</>}
         </p>
       </div>

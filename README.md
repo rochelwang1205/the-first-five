@@ -8,7 +8,9 @@ THE FIRST FIVE（TF5）是線上財務學習模擬器，提供繁體中文與英
 
 ![TF5 screenshot](./public/images/screenshot.png)
 
-It also includes **22 to 40**（《22 到 40》）, a long-form life and money simulator in Traditional Chinese at [`/#/life`](https://rochelwang1205.github.io/the-first-five/#/life): 72 quarterly turns of budgeting, investing, careers, housing, taxes, relationships and unexpected events, ending at age 40.
+It also includes **22 to 40** with two modes. **Board mode** is a dice game for one player and three computer rivals: buy land in Taiwanese cities, collect rent, trade stocks, play item cards and draw fate cards. **Life simulation mode** is described below. Both are in Traditional Chinese at [`/#/life`](https://rochelwang1205.github.io/the-first-five/#/life).
+
+The life simulation of **22 to 40**（《22 到 40》）, a long-form life and money simulator in Traditional Chinese at [`/#/life`](https://rochelwang1205.github.io/the-first-five/#/life): 72 quarterly turns of budgeting, investing, careers, housing, taxes, relationships and unexpected events, ending at age 40.
 
 > For educational purposes only. This is not financial or investment advice.
 > 內容僅供教育用途，不構成任何財務或投資建議。
@@ -65,12 +67,13 @@ src/
 
 ```
 src/life/
+├── board/      board mode: tiles, cards and rules in plain functions, screens, sound (its amounts are game settings)
 ├── engine/     rules in plain functions: economy, tax, housing, careers, story, turns, endings
 ├── data/       careers, people, events, glossary, news, achievements, endings
 └── ui/         screens, illustrations and styles (all scoped under .life)
 ```
 
-The simulator state is plain JSON with a seeded random number generator, saved in `localStorage` under `tf5-life`. Raise `SAVE_VERSION` in `engine/state.js` when the shape changes: the collection is kept and the unfinished run is dropped. To add an event, append it to a file in `data/events/`; every glossary term it unlocks must exist in `data/glossary.js`.
+The simulator state is plain JSON with a seeded random number generator, saved in `localStorage` under `tf5-life` (board mode uses `tf5-board`). Raise `SAVE_VERSION` in `engine/state.js` when the shape changes: the collection is kept and the unfinished run is dropped. To add an event, append it to a file in `data/events/`; every glossary term it unlocks must exist in `data/glossary.js`.
 
 To add a scenario, append an entry to `src/data/scenarios.js` with the next `id`, add its text under `scenarios` in both `src/i18n/en.js` and `src/i18n/zh.js`, and put its illustration in `src/assets/illustration/`. The route, progress counter and recap follow from the list.
 
